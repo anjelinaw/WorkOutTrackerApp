@@ -1,0 +1,46 @@
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+
+  return (
+    <View style={styles.container}>
+      {*  HALAMAN HOME *}
+      {currentScreen === 'Home' && (
+        <View style={styles.card}>
+          <Text style={styles.title}>🏠 Halaman Utama (Home)</Text>
+          <TouchableOpacity style={styles.btnPush} onPress={() => routerPush('Detail')}>
+            <Text style={styles.btnText}>Ke Detail (router.push)</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
+      {*  HALAMAN DETAIL *}
+      {currentScreen === 'Detail' && (
+        <View style={styles.card}>
+          <Text style={styles.title}>📄 Halaman Detail</Text>
+          <TouchableOpacity style={styles.btnPush} onPress={() => routerPush('Profile')}>
+            <Text style={styles.btnText}>Ke Profile (router.push)</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.btnBack} onPress={routerBack}>
+            <Text style={styles.btnText}>Kembali (router.back)</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
+      {*  HALAMAN PROFILE *}
+      {currentScreen === 'Profile' && (
+        <View style={styles.card}>
+          <Text style={styles.title}>👤 Halaman Profile</Text>
+          <TouchableOpacity style={styles.btnBack} onPress={routerBack}>
+            <Text style={styles.btnText}>Kembali (router.back)</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+    </View>
+  );
+
+  styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#0b132b', padding: 20 },
+  card: { width: '100%', alignItems: 'center', backgroundColor: '#1c2541', padding: 25, borderRadius: 12, border: '1px solid #3a506b' },
+  title: { fontSize: 20, fontWeight: 'bold', color: '#fff', marginBottom: 20 },
+  
+});
