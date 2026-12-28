@@ -1,0 +1,88 @@
+// Handler Check-In GPS (expo-location)
+  async function handleCheckInGPS() {
+    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    setLoadingLoc(true);
+    try {
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== "granted") {
+        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+        Alert.alert(
+          "Izin Ditolak",
+          "Izinkan akses lokasi untuk mencatat tempat workout.",
+        );
+        return;
+      }
+      const pos = await Location.getCurrentPositionAsync({});
+      setLocation(pos);
+      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    } catch {
+      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      Alert.alert("Error", "Pastikan GPS HP menyala.");
+    } finally {
+      setLoadingLoc(false);
+    }
+  }
+ {/* GPS LOCATION (EXPO-LOCATION) */}
+        <View style={[s.card, { borderColor: "#F472B6" }]}>
+          <Text style={[s.h2, { color: "#F472B6" }]}>
+            3. Check-In Lokasi Latihan (GPS - Modul 5)
+          </Text>
+          <Pressable
+            style={s.goldBtn}
+            onPress={handleCheckInGPS}
+            disabled={loadingLoc}
+          >
+            <Text style={s.darkTxt}>
+              {loadingLoc ? "Mencari Koordinat..." : "Check-In Lokasi Workout"}
+            </Text>
+          </Pressable>
+
+          {location && (
+            <View style={s.box}>
+              <Text style={s.lbl}>
+                Latitude: <Text style={s.val}>{location.coords.latitude}</Text>
+              </Text>
+              <Text style={s.lbl}>
+                Longitude:{" "}
+                <Text style={s.val}>{location.coords.longitude}</Text>
+              </Text>
+              <Text style={s.lbl}>
+                Akurasi GPS:{" "}
+                <Text style={s.val}>
+                  {location.coords.accuracy?.toFixed(2)} meter
+                </Text>
+              </Text>
+            </View>
+          )}
+
+          <Pressable
+            style={s.redBtn}
+            onPress={() => {
+              setLocation(null);
+              setSteps(0);
+              Haptics.selectionAsync();
+            }}
+          >
+            <Text style={{ color: "#DC2626", fontWeight: "bold" }}>
+              Reset Sensor & Lokasi
+            </Text>
+          </Pressable>
+        </View>
+
+        <View style={{ flexDirection: "row", gap: 10, marginBottom: 24 }}>
+          <Pressable style={s.grayBtn} onPress={() => setPage("video")}>
+            <Text style={{ color: "#FFF", fontWeight: "bold" }}>← Back</Text>
+          </Pressable>
+          <Pressable
+            style={[s.goldBtn, { flex: 1 }]}
+            onPress={() => {
+              Haptics.selectionAsync();
+              setPage("riwayat");
+            }}
+          >
+            <Text style={s.darkTxt}>Next: Riwayat Olahraga →</Text>
+          </Pressable>
+        </View>
+      </ScrollView>
+    );
+  }
