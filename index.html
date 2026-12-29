@@ -1,0 +1,35 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Katalog Aplikasi - WorkOutTrackerApp</title>
+  <style>
+    body{font-family:system-ui,sans-serif;background:#0d1624;color:#f8fafc;max-width:760px;margin:40px auto;padding:0 16px}
+    input{width:100%;padding:12px;border-radius:8px;border:1px solid #334155;background:#162234;color:#fff;margin:16px 0}
+    .card{background:#162234;padding:20px;border-radius:12px;border:1px solid #ec4899}
+    a.btn{display:inline-block;margin-top:12px;padding:10px 16px;background:#ec4899;color:#fff;text-decoration:none;border-radius:8px;font-weight:600}
+  </style>
+</head>
+<body>
+  <h1>Katalog Aplikasi</h1>
+  <input id="q" type="search" placeholder="Cari aplikasi (contoh: WorkOutTrackerApp)..." />
+  <div id="list"></div>
+  <script>
+    let apps = [];
+    const render = () => {
+      const term = document.getElementById('q').value.toLowerCase();
+      const filtered = apps.filter(a => `${a.name} ${a.description}`.toLowerCase().includes(term));
+      document.getElementById('list').innerHTML = filtered.map(a => `
+        <div class="card">
+          <h2>${a.name} <small>v${a.version}</small></h2>
+          <p>${a.description}</p>
+          <a class="btn" href="${a.apkUrl}" download>Download APK</a>
+        </div>
+      `).join('') || '<p>Tidak ditemukan.</p>';
+    };
+    fetch('./apps.json').then(r => r.json()).then(d => { apps = d; render(); });
+    document.getElementById('q').addEventListener('input', render);
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.0.0",
+    "slug":  "workout-tracker-app",
+    "description":  "Workout tracker dengan RBAC, GPS, kamera, dan notifikasi.",
+    "name":  "WorkOutTrackerApp",
+    "platform":  "Android",
+    "apkUrl":  "https://github.com/anjelinaw/WorkOutTrackerApp/releases/download/v1.0.0/WorkOutTrackerApp-v1.0.0.apk"
+}
